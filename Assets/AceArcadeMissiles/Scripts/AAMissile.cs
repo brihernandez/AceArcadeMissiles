@@ -28,13 +28,13 @@ public class AAMissile : MonoBehaviour
 
     [Tooltip("Run guidance code in fixed update versus update.\n\nIf your target has a rigidbody and moved through physics, set this to Fixed.")]
     public UpdateType targetUpdateCycle = UpdateType.Update;
-    
+
     [Tooltip("Transform of the target. Typically assigned by launcher that shot the missile, but can be manually assigned for a missile already in the scene. If null on launch, the missile will have no guidance.")]
     public Transform target;
-    
+
     [Tooltip("Launching object. Typically assigned by the launcher and only needs to be assigned if manually launching a missile already in the scene. When assigned, this will prevent the missile from colliding with whatever launched it.")]
     public Transform ownShip;
-    
+
     [Tooltip("Position where this missile attaches to hardpoint style launchers. If not assigned, this will automatically search for a GameObject named \"Attach\". If no such GameObject, then the missile will attach at its origin.")]
     public Transform attachPoint;
 
@@ -118,7 +118,7 @@ public class AAMissile : MonoBehaviour
 
         // Find attach point if necessary.
         if (attachPoint == null)
-        {            
+        {
             Transform[] potentialAttach = GetComponentsInChildren<Transform>();
             foreach (Transform xform in potentialAttach)
                 if (xform.name == "Attach")
@@ -184,7 +184,7 @@ public class AAMissile : MonoBehaviour
         if (!isLaunched)
         {
             isLaunched = true;
-            launchTime = Time.time;            
+            launchTime = Time.time;
             transform.parent = null;
             target = newTarget;
             launchVelocity = inheritedVelocity;
@@ -222,7 +222,7 @@ public class AAMissile : MonoBehaviour
                     missileSpeed += acceleration * Time.deltaTime;
 
                 // Rotate missile to target vector.
-                if (targetTracking)
+                if (target != null && targetTracking)
                     transform.rotation = Quaternion.RotateTowards(transform.rotation, guidedRotation, turnRate * Time.deltaTime);
 
                 // Move missile forwards.
@@ -332,13 +332,13 @@ public class AAMissile : MonoBehaviour
 
     private void DestroyMissile(bool impact)
     {
-        Destroy(gameObject);
-
         if (missileEffect.playExplosionOnSelfDestruct)
             missileEffect.Explode();
-     
+
         else if (impact)
             missileEffect.Explode();
+
+        Destroy(gameObject);
     }
 
     private float TimeSince(float since)
