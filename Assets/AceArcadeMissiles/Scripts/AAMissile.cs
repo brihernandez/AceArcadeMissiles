@@ -332,13 +332,13 @@ public class AAMissile : MonoBehaviour
 
     private void DestroyMissile(bool impact)
     {
-        Destroy(gameObject);
-
         if (missileEffect.playExplosionOnSelfDestruct)
             missileEffect.Explode();
 
         else if (impact)
             missileEffect.Explode();
+
+        Destroy(gameObject);
     }
 
     private float TimeSince(float since)
